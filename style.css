@@ -1,0 +1,144 @@
+:root {
+  --bg-color: #0f172a;           /* Deep Navy */
+  --board-bg: rgba(255, 255, 255, 0.05); 
+  --cell-color: #1e293b;         /* Slate blue cells */
+  --x-neon: #38bdf8;             /* Neon Cyan */
+  --o-neon: #fb7185;             /* Neon Coral */
+  --win-line: #facc15;           /* Golden glow */
+}
+.player-inputs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: center; /* Ensures names are centered above board */
+    width: 100%;
+}
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* Ensure X and O have their neon colors from the :root variables */
+.cell[data-player="X"] {
+    color: var(--x-neon);
+    text-shadow: 0 0 15px var(--x-neon);
+}
+
+.cell[data-player="O"] {
+    color: var(--o-neon);
+    text-shadow: 0 0 15px var(--o-neon);
+}
+
+input[type="text"] {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 150px;
+}
+
+input[type="text"]:focus {
+    border-color: #38bdf8;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Styling the placeholder text */
+::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+h2 {
+  font-weight: 300;
+  color: #94a3b8;
+}
+
+#board {
+  position: relative; /* This is the anchor */
+  display: grid;
+  grid-template-columns: repeat(3, 100px); 
+  grid-template-rows: repeat(3, 100px);    
+  gap: 15px;                               
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background-color: var(--cell-color);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: 3rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  color: white;
+}
+
+/* Hover effect */
+.cell:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+/* Win Line Styling */
+#winning-line {
+  position: absolute;
+  background-color: #facc15; /* Golden Yellow */
+  z-index: 20; /* Higher than cells */
+  display: none; 
+  border-radius: 10px;
+  pointer-events: none;
+  /* This makes the line GLOW */
+  box-shadow: 0 0 15px #facc15, 0 0 30px #facc15;
+  filter: blur(0.5px); 
+  transition: all 0.3s ease-in-out;
+}
+/* UI Buttons */
+button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #118daf 0%, #0f924c 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
